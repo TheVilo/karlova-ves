@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/url.ts";
 import { getCollection } from "astro:content";
 
 const kategorie = (await getCollection("kategorie")).sort(
@@ -20,8 +21,8 @@ const novinky = (await getCollection("novinky")).sort(
         s dôrazom na radosť z hry, partiu a poctivý tréning.
       </p>
       <div class="hero-actions">
-        <a class="btn btn--primary" href="/nabor">Chcem sa prihlásiť</a>
-        <a class="btn btn--ghost" href="/kategorie">Pozrieť kategórie</a>
+        <a class="btn btn--primary" href={withBase("/nabor")}>Chcem sa prihlásiť</a>
+        <a class="btn btn--ghost" href={withBase("/kategorie")}>Pozrieť kategórie</a>
       </div>
     </div>
   </section>
@@ -32,7 +33,7 @@ const novinky = (await getCollection("novinky")).sort(
       <h2>Nájdi tú svoju</h2>
       <div class="cat-grid" style="margin-top: 1.6rem">
         {kategorie.map((k) => (
-          <a class="cat-card" href={`/kategoria/${k.id}`}>
+          <a class="cat-card" href={withBase(`/kategoria/${k.id}`)}>
             <div class="num">{k.data.vekoveOznacenie}</div>
             <div class="cat-name">{k.data.nazov}</div>
             <div class="cat-age">{k.data.vek}</div>
@@ -56,7 +57,7 @@ const novinky = (await getCollection("novinky")).sort(
           </article>
         ))}
       </div>
-      <p style="margin-top: 1.4rem"><a class="btn btn--primary" href="/novinky">Všetky novinky</a></p>
+      <p style="margin-top: 1.4rem"><a class="btn btn--primary" href={withBase("/novinky")}>Všetky novinky</a></p>
     </div>
   </section>
 
@@ -65,7 +66,7 @@ const novinky = (await getCollection("novinky")).sort(
       <div class="band">
         <h2>Pridaj sa do Karlovky</h2>
         <p>Otvárame nábor pre všetky kategórie. Príď si vyskúšať tréning bez záväzkov.</p>
-        <p style="margin-top: 1.2rem"><a class="btn btn--primary" href="/nabor">Prihlásiť sa</a></p>
+        <p style="margin-top: 1.2rem"><a class="btn btn--primary" href={withBase("/nabor")}>Prihlásiť sa</a></p>
       </div>
     </div>
   </section>

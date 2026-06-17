@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/url.ts";
 import { getCollection } from "astro:content";
 const kategorie = (await getCollection("kategorie")).sort(
   (a, b) => a.data.poradie - b.data.poradie
@@ -17,7 +18,7 @@ const kategorie = (await getCollection("kategorie")).sort(
     <div class="wrap">
       <div class="cat-grid">
         {kategorie.map((k) => (
-          <a class="cat-card" href={`/kategoria/${k.id}`}>
+          <a class="cat-card" href={withBase(`/kategoria/${k.id}`)}>
             <div class="num">{k.data.vekoveOznacenie}</div>
             <div class="cat-name">{k.data.nazov}</div>
             <div class="cat-age">{k.data.vek}</div>

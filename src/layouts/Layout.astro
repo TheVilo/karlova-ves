@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { withBase } from "../lib/url.ts";
 
 interface Props {
   title?: string;
@@ -8,9 +9,11 @@ interface Props {
 
 const { title = "FK Karlovka", description = "Futbalový klub Karlovka — mládežnícky futbal v Karlovej Vsi." } = Astro.props;
 
-const path = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === "/" ? path === "/" : path.startsWith(href);
+const here = Astro.url.pathname;
+const isActive = (href: string) => {
+  const target = withBase(href);
+  return href === "/" ? here === target : here.startsWith(target);
+};
 
 const nav = [
   { href: "/", label: "Domov" },
@@ -40,7 +43,7 @@ const nav = [
   <body>
     <header class="site-header">
       <div class="wrap nav">
-        <a href="/" class="brand">
+        <a href={withBase("/")} class="brand">
           <span class="brand-mark">K</span>
           Karlovka
         </a>
@@ -48,7 +51,7 @@ const nav = [
         <ul class="nav-links" id="menu">
           {nav.map((item) => (
             <li>
-              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              <a href={withBase(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
                 {item.label}
               </a>
             </li>
@@ -70,9 +73,9 @@ const nav = [
         <div>
           <h4>Klub</h4>
           <p>
-            <a href="/o-klube">O klube</a><br />
-            <a href="/timy">Tímy</a><br />
-            <a href="/nabor">Nábor</a>
+            <a href={withBase("/o-klube")}>O klube</a><br />
+            <a href={withBase("/timy")}>Tímy</a><br />
+            <a href={withBase("/nabor")}>Nábor</a>
           </p>
         </div>
         <div>

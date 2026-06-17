@@ -7,7 +7,8 @@ import keystatic from "@keystatic/astro";
 const enableKeystatic = process.env.NODE_ENV !== "production";
 
 export default defineConfig({
-  // Cieľová adresa webu. Ak by názov organizácie bol iný, zmeň ho aj tu.
-  site: "https://karlova-ves.github.io",
+  // Web beží na: https://thevilo.github.io/karlova-ves/
+  site: "https://thevilo.github.io",
+  base: "/karlova-ves/",
   integrations: [react(), ...(enableKeystatic ? [keystatic()] : [])],
 });

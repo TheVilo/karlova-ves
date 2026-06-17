@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/url.ts";
 ---
 <Layout title="O klube — FK Karlovka">
   <section class="hero">
@@ -15,7 +16,7 @@ import Layout from "../layouts/Layout.astro";
       <p>Cieľom klubu je viesť deti a mládež k športu, pohybu a zdravému životnému štýlu. Futbal berieme ako školu charakteru — učí spolupráci, disciplíne a vytrvalosti.</p>
       <h2>Čo ponúkame</h2>
       <p>Kategórie od najmenšej prípravky až po mužstvo dospelých, kvalifikovaných trénerov a priateľské prostredie, v ktorom má každé dieťa priestor rásť.</p>
-      <p style="margin-top: 1.5rem"><a class="btn btn--primary" href="/nabor">Pridaj sa k nám</a></p>
+      <p style="margin-top: 1.5rem"><a class="btn btn--primary" href={withBase("/nabor")}>Pridaj sa k nám</a></p>
     </div>
   </section>
 </Layout>

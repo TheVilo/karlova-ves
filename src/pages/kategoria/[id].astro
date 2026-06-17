@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { withBase } from "../../lib/url.ts";
 import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
@@ -26,9 +27,9 @@ const d = k.data;
         <div class="card"><strong>Tréningy</strong>{d.treningy || "Doplníme"}</div>
       </div>
       <p style="margin-top: 1.5rem">
-        <a class="btn btn--primary" href="/nabor">Prihlásiť dieťa do tejto kategórie</a>
+        <a class="btn btn--primary" href={withBase("/nabor")}>Prihlásiť dieťa do tejto kategórie</a>
       </p>
-      <p style="margin-top: 2rem"><a href="/kategorie">← Všetky kategórie</a></p>
+      <p style="margin-top: 2rem"><a href={withBase("/kategorie")}>← Všetky kategórie</a></p>
     </div>
   </section>
 </Layout>
