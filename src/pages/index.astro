@@ -1,0 +1,72 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const kategorie = (await getCollection("kategorie")).sort(
+  (a, b) => a.data.poradie - b.data.poradie
+);
+const novinky = (await getCollection("novinky")).sort(
+  (a, b) => b.data.datum.getTime() - a.data.datum.getTime()
+).slice(0, 2);
+---
+
+<Layout title="FK Karlovka — mládežnícky futbal v Karlovej Vsi">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow" style="color: var(--amber)">Futbalový klub · Karlova Ves</p>
+      <h1>Futbal pre <span class="accent">každého</span>, od prípravky po dospelých</h1>
+      <p class="lead">
+        V Karlovke vychovávame mladých futbalistov v priateľskom prostredí —
+        s dôrazom na radosť z hry, partiu a poctivý tréning.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/nabor">Chcem sa prihlásiť</a>
+        <a class="btn btn--ghost" href="/kategorie">Pozrieť kategórie</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Vekové kategórie</p>
+      <h2>Nájdi tú svoju</h2>
+      <div class="cat-grid" style="margin-top: 1.6rem">
+        {kategorie.map((k) => (
+          <a class="cat-card" href={`/kategoria/${k.id}`}>
+            <div class="num">{k.data.vekoveOznacenie}</div>
+            <div class="cat-name">{k.data.nazov}</div>
+            <div class="cat-age">{k.data.vek}</div>
+            <span class="arrow">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <p class="eyebrow">Aktuálne</p>
+      <h2>Novinky</h2>
+      <div class="news-list" style="margin-top: 1.4rem">
+        {novinky.map((n) => (
+          <article class="news-item">
+            <time>{n.data.datum.toLocaleDateString("sk-SK")}</time>
+            <h3>{n.data.titulok}</h3>
+            <p>{n.data.perex}</p>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top: 1.4rem"><a class="btn btn--primary" href="/novinky">Všetky novinky</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <h2>Pridaj sa do Karlovky</h2>
+        <p>Otvárame nábor pre všetky kategórie. Príď si vyskúšať tréning bez záväzkov.</p>
+        <p style="margin-top: 1.2rem"><a class="btn btn--primary" href="/nabor">Prihlásiť sa</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>

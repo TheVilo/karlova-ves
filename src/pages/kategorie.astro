@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+const kategorie = (await getCollection("kategorie")).sort(
+  (a, b) => a.data.poradie - b.data.poradie
+);
+---
+<Layout title="Kategórie — FK Karlovka">
+  <section class="hero">
+    <div class="wrap hero-inner" style="padding: 3.5rem 0">
+      <p class="eyebrow" style="color: var(--amber)">Mládež aj dospelí</p>
+      <h1>Vekové kategórie</h1>
+      <p class="lead">Od najmenšej prípravky až po mužstvo dospelých.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="cat-grid">
+        {kategorie.map((k) => (
+          <a class="cat-card" href={`/kategoria/${k.id}`}>
+            <div class="num">{k.data.vekoveOznacenie}</div>
+            <div class="cat-name">{k.data.nazov}</div>
+            <div class="cat-age">{k.data.vek}</div>
+            <span class="arrow">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

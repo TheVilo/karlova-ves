@@ -1,0 +1,210 @@
+/* ===========================================================
+   Karlovka — dizajnové základy
+   Paleta:  pitch #0B3D2E · grass #1B7A4B · amber #F4A52A
+            chalk #F7F8F4 · ink #14201A · mist #5C6B62
+   Typo:    display = Oswald (condensed, "dresové" nadpisy)
+            body    = Inter
+   =========================================================== */
+
+:root {
+  --pitch: #0B3D2E;
+  --grass: #1B7A4B;
+  --grass-dark: #155f3b;
+  --amber: #F4A52A;
+  --chalk: #F7F8F4;
+  --ink: #14201A;
+  --mist: #5C6B62;
+  --line: #e2e6df;
+  --white: #ffffff;
+
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --maxw: 1120px;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--chalk);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.4em;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--grass-dark); }
+
+img { max-width: 100%; display: block; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+.section { padding: 4rem 0; }
+.section--tight { padding: 2.5rem 0; }
+
+.eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--grass);
+  margin: 0 0 0.6rem;
+}
+
+/* Tlačidlá */
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn--primary { background: var(--amber); color: var(--ink); }
+.btn--primary:hover { transform: translateY(-2px); background: #ffb840; }
+.btn--ghost { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.6); }
+.btn--ghost:hover { background: rgba(255,255,255,0.12); }
+
+/* Hlavička / navigácia */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--pitch);
+  color: var(--white);
+  border-bottom: 3px solid var(--amber);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 700; font-size: 1.4rem; letter-spacing: 0.02em;
+  color: var(--white); text-decoration: none;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--amber); color: var(--pitch);
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 1.1rem;
+}
+.nav-links { display: flex; gap: 1.4rem; align-items: center; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  color: rgba(255,255,255,0.85); text-decoration: none;
+  font-size: 0.95rem; font-weight: 500;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--amber); }
+
+.nav-toggle { display: none; background: none; border: 0; color: var(--white); font-size: 1.6rem; cursor: pointer; }
+
+/* Pätička */
+.site-footer {
+  background: var(--pitch); color: rgba(255,255,255,0.8);
+  padding: 3rem 0 2rem; margin-top: 2rem;
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.site-footer h4 { font-family: var(--font-display); text-transform: uppercase; color: var(--white); margin: 0 0 0.8rem; }
+.site-footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+.site-footer a:hover { color: var(--amber); }
+.footer-bottom { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; }
+
+/* Hero */
+.hero { background: var(--pitch); color: var(--white); position: relative; overflow: hidden; }
+.hero::after {
+  content: ""; position: absolute; right: -120px; top: -120px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,165,42,0.22), transparent 70%);
+}
+.hero-inner { padding: 5rem 0 5.5rem; max-width: 720px; position: relative; z-index: 1; }
+.hero h1 { color: var(--white); }
+.hero h1 .accent { color: var(--amber); }
+.hero p.lead { font-size: 1.2rem; color: rgba(255,255,255,0.88); max-width: 540px; }
+.hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.8rem; }
+
+/* Karty kategórií — „dresové" čísla (signature prvok) */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.1rem; }
+.cat-card {
+  position: relative; display: block; text-decoration: none; color: var(--ink);
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.4rem 1.4rem 1.6rem; overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.cat-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11,61,46,0.12); border-color: var(--grass); }
+.cat-card .num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 3.4rem; line-height: 1; color: var(--pitch);
+}
+.cat-card .num span { color: var(--amber); }
+.cat-card .cat-name { font-family: var(--font-display); text-transform: uppercase; font-size: 1.15rem; margin-top: 0.5rem; }
+.cat-card .cat-age { color: var(--mist); font-size: 0.9rem; }
+.cat-card .arrow { position: absolute; right: 1.2rem; bottom: 1.2rem; color: var(--grass); font-weight: 700; }
+
+/* Obsahové bloky */
+.prose { max-width: 720px; }
+.prose h2 { margin-top: 2rem; }
+.lead { font-size: 1.15rem; color: var(--mist); }
+
+.card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+
+.news-list { display: grid; gap: 1.1rem; max-width: 760px; }
+.news-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.6rem; }
+.news-item time { color: var(--amber); font-family: var(--font-display); font-weight: 600; letter-spacing: 0.05em; font-size: 0.85rem; }
+.news-item h3 { margin: 0.3rem 0 0.4rem; }
+
+.band { background: var(--grass); color: var(--white); border-radius: var(--radius); padding: 2.4rem; text-align: center; }
+.band h2 { color: var(--white); }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin: 1.5rem 0; }
+.info-grid .card strong { display:block; font-family: var(--font-display); text-transform: uppercase; color: var(--pitch); }
+
+/* Responzivita */
+@media (max-width: 760px) {
+  .nav-links {
+    position: absolute; top: 72px; left: 0; right: 0;
+    background: var(--pitch); flex-direction: column; align-items: flex-start;
+    gap: 0; padding: 0.5rem 1.25rem 1rem; display: none;
+    border-bottom: 3px solid var(--amber);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 0.7rem 0; }
+  .nav-toggle { display: block; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Viditeľný focus pre klávesnicu */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--amber); outline-offset: 2px;
+}

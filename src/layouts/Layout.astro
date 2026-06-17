@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "FK Karlovka", description = "Futbalový klub Karlovka — mládežnícky futbal v Karlovej Vsi." } = Astro.props;
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
+
+const nav = [
+  { href: "/", label: "Domov" },
+  { href: "/kategorie", label: "Kategórie" },
+  { href: "/novinky", label: "Novinky" },
+  { href: "/tabory", label: "Tábory" },
+  { href: "/timy", label: "Tímy" },
+  { href: "/o-klube", label: "O klube" },
+  { href: "/nabor", label: "Nábor" },
+];
+---
+
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a href="/" class="brand">
+          <span class="brand-mark">K</span>
+          Karlovka
+        </a>
+        <button class="nav-toggle" aria-label="Otvoriť menu" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="menu">
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h4>FK Karlovka</h4>
+          <p>Mládežnícky futbalový klub v bratislavskej Karlovej Vsi. Vychovávame hráčov od prípravky po dospelých.</p>
+        </div>
+        <div>
+          <h4>Klub</h4>
+          <p>
+            <a href="/o-klube">O klube</a><br />
+            <a href="/timy">Tímy</a><br />
+            <a href="/nabor">Nábor</a>
+          </p>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <p>
+            Karlova Ves, Bratislava<br />
+            <a href="mailto:info@karlovka.sk">info@karlovka.sk</a>
+          </p>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        © {new Date().getFullYear()} FK Karlovka. Všetky práva vyhradené.
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector(".nav-toggle");
+      const menu = document.getElementById("menu");
+      toggle?.addEventListener("click", () => {
+        const open = menu?.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(!!open));
+      });
+    </script>
+  </body>
+</html>

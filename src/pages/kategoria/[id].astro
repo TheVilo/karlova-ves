@@ -1,0 +1,34 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const kategorie = await getCollection("kategorie");
+  return kategorie.map((k) => ({ params: { id: k.id }, props: { k } }));
+}
+
+const { k } = Astro.props;
+const d = k.data;
+---
+<Layout title={`${d.nazov} — FK Karlovka`} description={d.popis}>
+  <section class="hero">
+    <div class="wrap hero-inner" style="padding: 3.5rem 0">
+      <p class="eyebrow" style="color: var(--amber)">{d.vek}</p>
+      <h1>{d.vekoveOznacenie} · <span class="accent">{d.nazov}</span></h1>
+      <p class="lead">{d.popis}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="info-grid">
+        <div class="card"><strong>Vek</strong>{d.vek}</div>
+        <div class="card"><strong>Tréner</strong>{d.trener || "Doplníme"}</div>
+        <div class="card"><strong>Tréningy</strong>{d.treningy || "Doplníme"}</div>
+      </div>
+      <p style="margin-top: 1.5rem">
+        <a class="btn btn--primary" href="/nabor">Prihlásiť dieťa do tejto kategórie</a>
+      </p>
+      <p style="margin-top: 2rem"><a href="/kategorie">← Všetky kategórie</a></p>
+    </div>
+  </section>
+</Layout>

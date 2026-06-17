@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+const novinky = (await getCollection("novinky")).sort(
+  (a, b) => b.data.datum.getTime() - a.data.datum.getTime()
+);
+---
+<Layout title="Novinky — FK Karlovka">
+  <section class="hero">
+    <div class="wrap hero-inner" style="padding: 3.5rem 0">
+      <p class="eyebrow" style="color: var(--amber)">Zo života klubu</p>
+      <h1>Novinky</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="news-list">
+        {novinky.map((n) => (
+          <article class="news-item">
+            <time>{n.data.datum.toLocaleDateString("sk-SK")}</time>
+            <h3>{n.data.titulok}</h3>
+            <p>{n.data.perex}</p>
+            {n.data.telo && <p>{n.data.telo}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
